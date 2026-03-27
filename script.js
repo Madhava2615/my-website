@@ -4,7 +4,27 @@ const levels = {
     sentences: [
       "The cat is sleeping on the mat.",
       "I like to learn typing every day.",
-      "Practice makes typing easier and faster."
+      "Practice makes typing easier and faster.",
+      "The quick brown fox jumps over the lazy dog.",
+      "I like to eat apples and oranges every single day.",
+      "She runs fast to catch the bus every morning now.",
+      "My new computer is fast and very easy to use.",
+      "Please turn off the lights when you leave the room.",
+      "The little girl likes to play with her blue ball.",
+      "I will go to the park after I finish work.",
+      "He has a red pen on his desk right now.",
+      "Books are a great way to learn new things daily.",
+      "The sun is bright and the sky is very blue.",
+      "We can see the stars clearly in the night sky.",
+      "Always keep your hands on the home row for typing.",
+      "Learning to type takes time and a lot of practice.",
+      "My friend has a big white cat with green eyes.",
+      "I need to buy some milk at the grocery store.",
+      "The rain fell hard all through the cold night time.",
+      "Do you want to go to the movies tonight with me?",
+      "Keep practicing and your typing speed will get much better.",
+      "The small bird sang a song on the tree branch.",
+      "Thank you for taking the time to practice this test."
     ]
   },
   intermediate: {
@@ -12,7 +32,17 @@ const levels = {
     sentences: [
       "JavaScript is fun when you build small projects step by step.",
       "Typing regularly improves both speed and accuracy over time.",
-      "Frontend development becomes better with daily practice."
+      "Frontend development becomes better with daily practice.",
+      "The quick brown fox jumps over the lazy dog near the river.",
+      "Please submit your final report by Friday afternoon at five.",
+      "Technology has revolutionized the way we communicate with each other daily.",
+      "She bought a new laptop to improve her productivity at work.",
+      "Understanding complex data requires patience and a good analytical mindset.",
+      "The meeting was rescheduled for tomorrow morning in the main conference room.",
+      "Investing in renewable energy is crucial for a sustainable future.",
+      "He quickly organized the files before the manager arrived today.",
+      "The company is expanding its operations to international markets next year.",
+      "Practice typing these sentences daily to increase your speed and accuracy."
     ]
   },
   advanced: {
@@ -20,7 +50,17 @@ const levels = {
     sentences: [
       "Consistent practice, proper finger placement, and concentration help improve typing performance significantly.",
       "Building interactive web applications requires patience, logical thinking, and attention to detail.",
-      "Accurate and fast typing is a useful skill for programmers, students, and professionals alike."
+      "Accurate and fast typing is a useful skill for programmers, students, and professionals alike.",
+      "Mastering keyboard efficiency requires deliberate practice, disciplined focus, and continuous self-assessment over time.",
+      "Advanced programmers often rely on rapid typing combined with accuracy to translate complex ideas into functional code seamlessly.",
+      "Consistency in speed and precision is far more valuable than occasional bursts of fast but error-prone typing.",
+      "Developing muscle memory through repeated practice sessions significantly enhances typing fluency and reduces cognitive load.",
+      "Effective typists maintain proper posture, minimize unnecessary hand movement, and optimize their workflow for maximum productivity.",
+      "Precision under time constraints reflects true typing proficiency, especially when handling complex words and punctuation.",
+      "A skilled typist can effortlessly balance speed and accuracy while maintaining clarity and consistency in every keystroke.",
+      "Continuous improvement in typing requires analyzing mistakes, correcting habits, and practicing with increasingly challenging content.",
+      "High-level typing performance is achieved when speed becomes instinctive and accuracy remains consistently reliable.",
+      "Professional efficiency often depends on the ability to type quickly without sacrificing correctness or readability."
     ]
   }
 };
@@ -229,9 +269,19 @@ function loadStreak() {
   streakCountEl.innerText = streak;
 }
 
+let lastSentenceIndex = -1;
+
 function loadSentence() {
   const sentenceList = levels[currentLevel].sentences;
-  const randomIndex = Math.floor(Math.random() * sentenceList.length);
+
+  let randomIndex;
+
+  // Ensure different sentence every time
+  do {
+    randomIndex = Math.floor(Math.random() * sentenceList.length);
+  } while (randomIndex === lastSentenceIndex);
+
+  lastSentenceIndex = randomIndex;
   currentSentence = sentenceList[randomIndex];
 
   sentenceEl.innerHTML = "";
@@ -243,7 +293,6 @@ function loadSentence() {
     sentenceEl.appendChild(span);
   });
 }
-
 function startTimer() {
   clearInterval(timer);
 
@@ -260,7 +309,6 @@ function startTimer() {
       showResultMessage();
       saveScoreHistory();
       updateAvatar("timeout");
-
       showPopup("⏰ Your time is out!");
     }
   }, 1000);
@@ -542,7 +590,7 @@ function drawWpmGraph() {
   }
 
   const reversedHistory = [...history].reverse();
-  const maxWpm = Math.max(...reversedHistory.map(item => item.wpm), 10);
+  const maxWpm = Math.max(...reversedHistory.map((item) => item.wpm), 10);
 
   for (let i = 0; i <= 5; i++) {
     const y = 20 + i * ((chartHeight - 50) / 5);
