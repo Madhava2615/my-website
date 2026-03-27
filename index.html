@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeQuest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="ocean-theme">
+  <div class="container">
+    <h1>TypeQuest</h1>
+    <p class="subtitle">A fun typing challenge app</p>
+
+    <div class="avatar-box">
+      <div id="avatar">😐</div>
+      <p id="avatarText">Ready to type!</p>
+    </div>
+
+    <div class="challenge-box">
+      <h3>Today's Challenge</h3>
+      <p id="dailyChallengeText">Loading challenge...</p>
+      <p>Today's Best Score: <span id="dailyBest">0</span> WPM</p>
+    </div>
+
+    <div class="controls">
+      <div>
+        <label for="levelSelect">Level:</label>
+        <select id="levelSelect">
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="themeSelect">Theme:</label>
+        <select id="themeSelect">
+          <option value="ocean-theme">Ocean</option>
+          <option value="hacker-theme">Hacker</option>
+          <option value="sunset-theme">Sunset</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sentence-box">
+      <p id="sentence"></p>
+    </div>
+
+    <div class="progress-bar">
+      <div id="progress"></div>
+    </div>
+
+    <div class="start-section">
+      <button id="startBtn">Start Test</button>
+    </div>
+
+    <div id="countdown" class="countdown">3</div>
+
+    <input
+      type="text"
+      id="inputBox"
+      placeholder="Click Start Test to begin..."
+      autocomplete="off"
+      disabled
+    />
+
+    <div class="stats">
+      <p>Time Left: <span id="time">60</span>s</p>
+      <p>WPM: <span id="wpm">0</span></p>
+      <p>Accuracy: <span id="accuracy">0</span>%</p>
+      <p>Mistakes: <span id="mistakes">0</span></p>
+      <p>Current Badge: <span id="badge">None</span></p>
+      <p>Result: <span id="resultMessage">Click Start Test to begin</span></p>
+    </div>
+
+    <div class="badge-section">
+      <h3>Achievements</h3>
+      <ul id="badgeList"></ul>
+    </div>
+
+    <div class="history-section">
+      <h3>Score History</h3>
+      <button id="clearHistoryBtn">Clear History</button>
+      <ul id="historyList"></ul>
+    </div>
+
+    <div class="buttons">
+      <button id="restartBtn">Restart</button>
+    </div>
+  </div>
+
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <p id="popupText">Time's up!</p>
+      <button id="closePopup">OK</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

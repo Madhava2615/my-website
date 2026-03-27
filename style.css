@@ -1,0 +1,309 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 30px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+}
+
+h1 {
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  margin-top: 0;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+.avatar-box {
+  margin: 15px 0 20px;
+}
+
+#avatar {
+  font-size: 50px;
+  transition: transform 0.2s;
+}
+
+#avatarText {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.challenge-box {
+  padding: 15px;
+  margin: 15px auto 20px;
+  border-radius: 10px;
+  width: 90%;
+  text-align: left;
+}
+
+.challenge-box h3 {
+  margin-top: 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+select,
+input,
+button {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+select,
+input {
+  border: 2px solid #999;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+.sentence-box {
+  min-height: 90px;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 21px;
+}
+
+#inputBox {
+  width: 90%;
+  margin-top: 10px;
+  outline: none;
+}
+
+.start-section {
+  margin: 15px 0;
+}
+
+#startBtn {
+  background: #4caf50;
+  color: white;
+}
+
+.countdown {
+  font-size: 60px;
+  font-weight: bold;
+  margin: 10px 0;
+  display: none;
+}
+
+.progress-bar {
+  width: 90%;
+  height: 20px;
+  margin: 15px auto;
+  background: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progress {
+  width: 0%;
+  height: 100%;
+  background: #4caf50;
+  transition: width 0.2s;
+}
+
+.stats {
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.buttons {
+  margin-top: 15px;
+}
+
+.badge-section,
+.history-section {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.badge-section h3,
+.history-section h3 {
+  margin-top: 0;
+}
+
+#badgeList,
+#historyList {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+#badgeList li,
+#historyList li {
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.08);
+  text-align: left;
+}
+
+#clearHistoryBtn {
+  margin-bottom: 10px;
+}
+
+.correct {
+  color: green;
+}
+
+.incorrect {
+  color: red;
+}
+
+.pending {
+  color: black;
+}
+
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  width: 300px;
+}
+
+.popup-content button {
+  margin-top: 10px;
+  background: #f44336;
+  color: white;
+}
+
+/* Ocean Theme */
+.ocean-theme {
+  background: #dff6ff;
+  color: #083b66;
+}
+
+.ocean-theme .container {
+  background: #ffffff;
+}
+
+.ocean-theme .sentence-box,
+.ocean-theme .challenge-box {
+  background: #eef8ff;
+}
+
+.ocean-theme button {
+  background: #0288d1;
+  color: white;
+}
+
+.ocean-theme #startBtn {
+  background: #4caf50;
+}
+
+/* Hacker Theme */
+.hacker-theme {
+  background: #000000;
+  color: #00ff66;
+}
+
+.hacker-theme .container {
+  background: #111111;
+}
+
+.hacker-theme .sentence-box,
+.hacker-theme .challenge-box {
+  background: #1b1b1b;
+}
+
+.hacker-theme input,
+.hacker-theme select {
+  background: #000000;
+  color: #00ff66;
+  border-color: #00ff66;
+}
+
+.hacker-theme button {
+  background: #00aa44;
+  color: white;
+}
+
+.hacker-theme #startBtn {
+  background: #00cc66;
+}
+
+.hacker-theme .pending {
+  color: #00ff66;
+}
+
+.hacker-theme .badge-section,
+.hacker-theme .history-section {
+  background: rgba(0, 255, 102, 0.08);
+}
+
+.hacker-theme #badgeList li,
+.hacker-theme #historyList li {
+  background: rgba(0, 255, 102, 0.12);
+}
+
+.hacker-theme .popup-content {
+  background: #111;
+  color: #00ff66;
+}
+
+/* Sunset Theme */
+.sunset-theme {
+  background: #ffe0cc;
+  color: #6d2c00;
+}
+
+.sunset-theme .container {
+  background: #fff7f0;
+}
+
+.sunset-theme .sentence-box,
+.sunset-theme .challenge-box {
+  background: #fff1e6;
+}
+
+.sunset-theme button {
+  background: #ff7043;
+  color: white;
+}
+
+.sunset-theme #startBtn {
+  background: #ff9800;
+}
