@@ -57,6 +57,9 @@ const clearHistoryBtn = document.getElementById("clearHistoryBtn");
 const popup = document.getElementById("popup");
 const popupText = document.getElementById("popupText");
 const closePopup = document.getElementById("closePopup");
+const streakCountEl = document.getElementById("streakCount");
+const wpmChart = document.getElementById("wpmChart");
+const chartCtx = wpmChart.getContext("2d");
 
 let currentLevel = "beginner";
 let currentSentence = "";
@@ -162,9 +165,18 @@ function hidePopup() {
   popup.style.display = "none";
 }
 
+function formatDateOnly(date) {
+  return date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate();
+}
+
 function getTodayKey() {
-  const today = new Date();
-  return today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+  return formatDateOnly(new Date());
+}
+
+function getYesterdayKey() {
+  const date = new Date();
+  date.setDate(date.getDate() - 1);
+  return formatDateOnly(date);
 }
 
 function loadDailyChallenge() {
@@ -188,6 +200,33 @@ function updateDailyBest(finalWpm) {
   } else {
     dailyBestEl.innerText = currentBest;
   }
+}
+
+function updateStreak() {
+  const today = getTodayKey();
+  const yesterday = getYesterdayKey();
+  const lastPlayed = localStorage.getItem("lastPlayedDate");
+  let streak = Number(localStorage.getItem("dailyStreak")) || 0;
+
+  if (lastPlayed === today) {
+    streakCountEl.innerText = streak;
+    return;
+  }
+
+  if (lastPlayed === yesterday) {
+    streak += 1;
+  } else {
+    streak = 1;
+  }
+
+  localStorage.setItem("dailyStreak", streak);
+  localStorage.setItem("lastPlayedDate", today);
+  streakCountEl.innerText = streak;
+}
+
+function loadStreak() {
+  const streak = Number(localStorage.getItem("dailyStreak")) || 0;
+  streakCountEl.innerText = streak;
 }
 
 function loadSentence() {
@@ -332,6 +371,7 @@ function updateTyping() {
     showBadge();
     showResultMessage();
     updateDailyBest(wpm);
+    updateStreak();
     saveScoreHistory();
     updateAvatar("finish");
     playVictorySound();
@@ -450,6 +490,7 @@ function saveScoreHistory() {
   localStorage.setItem("scoreHistory", JSON.stringify(history));
   historySaved = true;
   showScoreHistory();
+  drawWpmGraph();
 }
 
 function showScoreHistory() {
@@ -474,6 +515,91 @@ function showScoreHistory() {
       "Result: " + item.result + "<br>" +
       "Date: " + item.date;
     historyListEl.appendChild(li);
+  });
+}
+
+function drawWpmGraph() {
+  const history = JSON.parse(localStorage.getItem("scoreHistory")) || [];
+  const chartWidth = wpmChart.width;
+  const chartHeight = wpmChart.height;
+
+  chartCtx.clearRect(0, 0, chartWidth, chartHeight);
+
+  chartCtx.lineWidth = 1;
+  chartCtx.strokeStyle = "#999";
+  chartCtx.beginPath();
+  chartCtx.moveTo(40, 20);
+  chartCtx.lineTo(40, chartHeight - 30);
+  chartCtx.lineTo(chartWidth - 20, chartHeight - 30);
+  chartCtx.stroke();
+
+  chartCtx.fillStyle = document.body.classList.contains("hacker-theme") ? "#00ff66" : "#333";
+  chartCtx.font = "12px Arial";
+
+  if (history.length === 0) {
+    chartCtx.fillText("No graph data yet.", chartWidth / 2 - 45, chartHeight / 2);
+    return;
+  }
+
+  const reversedHistory = [...history].reverse();
+  const maxWpm = Math.max(...reversedHistory.map(item => item.wpm), 10);
+
+  for (let i = 0; i <= 5; i++) {
+    const y = 20 + i * ((chartHeight - 50) / 5);
+    const label = Math.round(maxWpm - (maxWpm / 5) * i);
+    chartCtx.fillText(label, 5, y + 4);
+
+    chartCtx.strokeStyle = "rgba(150,150,150,0.2)";
+    chartCtx.beginPath();
+    chartCtx.moveTo(40, y);
+    chartCtx.lineTo(chartWidth - 20, y);
+    chartCtx.stroke();
+  }
+
+  if (reversedHistory.length === 1) {
+    const x = chartWidth / 2;
+    const y = chartHeight - 30 - (reversedHistory[0].wpm / maxWpm) * (chartHeight - 50);
+
+    chartCtx.fillStyle = "#ff5722";
+    chartCtx.beginPath();
+    chartCtx.arc(x, y, 5, 0, Math.PI * 2);
+    chartCtx.fill();
+
+    chartCtx.fillStyle = document.body.classList.contains("hacker-theme") ? "#00ff66" : "#333";
+    chartCtx.fillText("1", x - 3, chartHeight - 10);
+    return;
+  }
+
+  const gap = (chartWidth - 80) / (reversedHistory.length - 1);
+
+  chartCtx.strokeStyle = "#ff5722";
+  chartCtx.lineWidth = 2;
+  chartCtx.beginPath();
+
+  reversedHistory.forEach((item, index) => {
+    const x = 40 + index * gap;
+    const y = chartHeight - 30 - (item.wpm / maxWpm) * (chartHeight - 50);
+
+    if (index === 0) {
+      chartCtx.moveTo(x, y);
+    } else {
+      chartCtx.lineTo(x, y);
+    }
+  });
+
+  chartCtx.stroke();
+
+  reversedHistory.forEach((item, index) => {
+    const x = 40 + index * gap;
+    const y = chartHeight - 30 - (item.wpm / maxWpm) * (chartHeight - 50);
+
+    chartCtx.fillStyle = "#ff5722";
+    chartCtx.beginPath();
+    chartCtx.arc(x, y, 4, 0, Math.PI * 2);
+    chartCtx.fill();
+
+    chartCtx.fillStyle = document.body.classList.contains("hacker-theme") ? "#00ff66" : "#333";
+    chartCtx.fillText(index + 1, x - 3, chartHeight - 10);
   });
 }
 
@@ -508,7 +634,9 @@ function restartTest() {
   updateAvatar("ready");
   showUnlockedBadges();
   loadDailyChallenge();
+  loadStreak();
   showScoreHistory();
+  drawWpmGraph();
 }
 
 inputBox.addEventListener("input", () => {
@@ -527,6 +655,7 @@ restartBtn.addEventListener("click", () => {
 clearHistoryBtn.addEventListener("click", () => {
   localStorage.removeItem("scoreHistory");
   showScoreHistory();
+  drawWpmGraph();
 });
 
 closePopup.addEventListener("click", () => {
@@ -541,6 +670,7 @@ levelSelect.addEventListener("change", () => {
 themeSelect.addEventListener("change", () => {
   document.body.className = "";
   document.body.classList.add(themeSelect.value);
+  drawWpmGraph();
 });
 
 loadSentence();
@@ -548,4 +678,6 @@ timeEl.innerText = totalTime;
 updateAvatar("ready");
 showUnlockedBadges();
 loadDailyChallenge();
+loadStreak();
 showScoreHistory();
+drawWpmGraph();

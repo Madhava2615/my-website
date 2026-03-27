@@ -22,6 +22,11 @@
       <p>Today's Best Score: <span id="dailyBest">0</span> WPM</p>
     </div>
 
+    <div class="streak-box">
+      <h3>Daily Streak</h3>
+      <p>Current Streak: <span id="streakCount">0</span> day(s)</p>
+    </div>
+
     <div class="controls">
       <div>
         <label for="levelSelect">Level:</label>
@@ -71,6 +76,11 @@
       <p>Mistakes: <span id="mistakes">0</span></p>
       <p>Current Badge: <span id="badge">None</span></p>
       <p>Result: <span id="resultMessage">Click Start Test to begin</span></p>
+    </div>
+
+    <div class="graph-section">
+      <h3>WPM Progress Graph</h3>
+      <canvas id="wpmChart" width="700" height="260"></canvas>
     </div>
 
     <div class="badge-section">
